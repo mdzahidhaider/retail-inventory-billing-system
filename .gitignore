@@ -1,0 +1,13 @@
+﻿target/
+*.jar
+.classpath
+.project
+.settings/
+.metadata/
+*.launch
+node_modules/
+dist/
+.angular/
+.DS_Store
+Thumbs.db
+*.log
