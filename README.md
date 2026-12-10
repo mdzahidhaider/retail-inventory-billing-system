@@ -16,8 +16,8 @@ Modeled on real-world FMCG retail store operations, this system replaces manual 
 
 ## Development Roadmap
 - [x] **Milestone 1:** Spring Boot project setup, MySQL integration, base audit entity, and initial Product REST API (`/api/products`)
-- [ ] **Milestone 2:** Service/ServiceImpl layer, dynamic `ProductSpecification` filtering, pagination, and `@RestControllerAdvice` global exception handling
-- [ ] **Milestone 3:** JWT Authentication & Role-Based Access Control (`ADMIN`, `CASHIER`)
+- [x] **Milestone 2:** Service/ServiceImpl layer, dynamic `ProductSpecification` filtering, pagination, and `@RestControllerAdvice` global exception handling
+- [x] **Milestone 3:** JWT Authentication & Role-Based Access Control (`ADMIN`, `CASHIER`)
 - [ ] **Milestone 4:** Transactional Billing (`@Transactional`) with automatic stock deduction & low-stock alerts
 - [ ] **Milestone 5:** Angular Frontend (Dashboard, Inventory Management, POS Billing Cart)
 
