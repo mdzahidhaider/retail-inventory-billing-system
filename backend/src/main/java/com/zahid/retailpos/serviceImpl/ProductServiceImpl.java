@@ -1,9 +1,12 @@
 package com.zahid.retailpos.serviceImpl;
 
 import com.zahid.retailpos.entity.Product;
+import com.zahid.retailpos.entity.Shop;
 import com.zahid.retailpos.exception.DuplicateResourceException;
 import com.zahid.retailpos.exception.ResourceNotFoundException;
 import com.zahid.retailpos.repository.ProductRepository;
+import com.zahid.retailpos.repository.ShopRepository;
+import com.zahid.retailpos.security.TenantContext;
 import com.zahid.retailpos.service.ProductService;
 import com.zahid.retailpos.specification.ProductSpecification;
 import org.springframework.data.domain.Page;
@@ -15,16 +18,19 @@ import org.springframework.transaction.annotation.Transactional;
 public class ProductServiceImpl implements ProductService {
 
     private final ProductRepository productRepository;
+    private final ShopRepository shopRepository;
 
-    public ProductServiceImpl(ProductRepository productRepository) {
+    public ProductServiceImpl(ProductRepository productRepository, ShopRepository shopRepository) {
         this.productRepository = productRepository;
+        this.shopRepository = shopRepository;
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<Product> searchProducts(String keyword, String category, Boolean lowStockOnly, Pageable pageable) {
+        Long shopId = TenantContext.getCurrentShopId();
         return productRepository.findAll(
-                ProductSpecification.filterProducts(keyword, category, lowStockOnly),
+                ProductSpecification.filterProducts(shopId, keyword, category, lowStockOnly),
                 pageable
         );
     }
@@ -32,17 +38,25 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(readOnly = true)
     public Product getProductById(Long id) {
+        Long shopId = TenantContext.getCurrentShopId();
         return productRepository.findById(id)
                 .filter(Product::isActive)
+                .filter(p -> shopId == null || (p.getShop() != null && p.getShop().getId().equals(shopId)))
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + id));
     }
 
     @Override
     @Transactional
     public Product createProduct(Product product) {
-        if (productRepository.existsBySku(product.getSku())) {
-            throw new DuplicateResourceException("Product with SKU '" + product.getSku() + "' already exists");
+        Long shopId = TenantContext.getCurrentShopId();
+        Shop shop = shopRepository.findById(shopId)
+                .orElseThrow(() -> new ResourceNotFoundException("Active shop not found for current user"));
+
+        if (productRepository.existsByShopIdAndSku(shopId, product.getSku())) {
+            throw new DuplicateResourceException("Product with SKU '" + product.getSku() + "' already exists in your shop");
         }
+
+        product.setShop(shop);
         return productRepository.save(product);
     }
 
@@ -50,10 +64,11 @@ public class ProductServiceImpl implements ProductService {
     @Transactional
     public Product updateProduct(Long id, Product updated) {
         Product existing = getProductById(id);
+        Long shopId = existing.getShop().getId();
 
         if (!existing.getSku().equalsIgnoreCase(updated.getSku())
-                && productRepository.existsBySku(updated.getSku())) {
-            throw new DuplicateResourceException("Another product already uses SKU '" + updated.getSku() + "'");
+                && productRepository.existsByShopIdAndSku(shopId, updated.getSku())) {
+            throw new DuplicateResourceException("Another product in your shop already uses SKU '" + updated.getSku() + "'");
         }
 
         existing.setSku(updated.getSku());

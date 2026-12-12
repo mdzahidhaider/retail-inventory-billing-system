@@ -13,4 +13,6 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
     boolean existsBySku(String sku);
 
     List<Product> findByActiveTrueOrderByNameAsc();
+    
+    boolean existsByShopIdAndSku(Long shopId, String sku);
 }

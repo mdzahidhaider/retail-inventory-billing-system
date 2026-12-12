@@ -1,11 +1,12 @@
 package com.zahid.retailpos.dto;
 
-import com.zahid.retailpos.entity.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public class RegisterRequest {
+
+    private String shopCode; // Optional: defaults to "SHOP-DEFAULT-01"
 
     @NotBlank(message = "Full name is required")
     private String fullName;
@@ -22,7 +23,10 @@ public class RegisterRequest {
     @Size(min = 6, message = "Password must be at least 6 characters")
     private String password;
 
-    private Role role; // Defaults to CASHIER if null
+    private String roleName; // e.g., "SHOP_ADMIN" or "CASHIER" (defaults to "CASHIER")
+
+    public String getShopCode() { return shopCode; }
+    public void setShopCode(String shopCode) { this.shopCode = shopCode; }
 
     public String getFullName() { return fullName; }
     public void setFullName(String fullName) { this.fullName = fullName; }
@@ -36,6 +40,6 @@ public class RegisterRequest {
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
 
-    public Role getRole() { return role; }
-    public void setRole(Role role) { this.role = role; }
+    public String getRoleName() { return roleName; }
+    public void setRoleName(String roleName) { this.roleName = roleName; }
 }

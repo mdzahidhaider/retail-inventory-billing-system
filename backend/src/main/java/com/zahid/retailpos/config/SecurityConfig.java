@@ -56,15 +56,24 @@ public class SecurityConfig {
 //                .anyRequest().authenticated()
             		
             		// 1. Public & Mobile Guest Endpoints (No JWT required)
-                    .requestMatchers("/api/auth/**").permitAll()
-                    .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()
+//                    .requestMatchers("/api/auth/**").permitAll()
+//                    .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()
+
+//                            .requestMatchers("/api/auth/**").permitAll()
+//                            .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()
+//                            .anyRequest().authenticated()
+////                        )
 
                     // 2. Internal Inventory Endpoints (JWT + Role required)
-                    .requestMatchers(HttpMethod.GET, "/api/products/**").hasAnyRole("ADMIN", "CASHIER")
-                    .requestMatchers(HttpMethod.POST, "/api/products/**").hasRole("ADMIN")
-                    .requestMatchers(HttpMethod.PUT, "/api/products/**").hasRole("ADMIN")
-                    .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
+//                    .requestMatchers(HttpMethod.GET, "/api/products/**").hasAnyRole("ADMIN", "CASHIER")
+//                    .requestMatchers(HttpMethod.POST, "/api/products/**").hasRole("ADMIN")
+//                    .requestMatchers(HttpMethod.PUT, "/api/products/**").hasRole("ADMIN")
+//                    .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
+//                    .anyRequest().authenticated()
+            		.requestMatchers("/api/auth/**").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()
                     .anyRequest().authenticated()
+                
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 

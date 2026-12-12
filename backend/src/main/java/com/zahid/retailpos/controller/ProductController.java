@@ -10,6 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -24,6 +25,7 @@ public class ProductController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAuthority('PRODUCT_VIEW')")
     public ResponseEntity<ApiResponse<Page<Product>>> getProducts(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String category,
@@ -43,11 +45,13 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('PRODUCT_VIEW')")
     public ResponseEntity<ApiResponse<Product>> getProductById(@PathVariable Long id) {
         return ResponseEntity.ok(ApiResponse.ok("Product fetched", productService.getProductById(id)));
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('PRODUCT_CREATE')")
     public ResponseEntity<ApiResponse<Product>> createProduct(@Valid @RequestBody Product product) {
         Product saved = productService.createProduct(product);
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -55,6 +59,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('PRODUCT_UPDATE')")
     public ResponseEntity<ApiResponse<Product>> updateProduct(
             @PathVariable Long id,
             @Valid @RequestBody Product product) {
@@ -63,6 +68,7 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('PRODUCT_DELETE')")
     public ResponseEntity<ApiResponse<Void>> deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
         return ResponseEntity.ok(ApiResponse.ok("Product deleted successfully", null));
