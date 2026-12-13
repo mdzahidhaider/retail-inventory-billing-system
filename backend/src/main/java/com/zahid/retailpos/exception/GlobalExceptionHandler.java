@@ -58,10 +58,28 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
+//    @ExceptionHandler(Exception.class)
+//    public ResponseEntity<ApiResponse<Void>> InsufficientStockException(Exception ex) {
+//        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+//                .body(ApiResponse.error("Bad Request " + ex.getMessage()));
+//    }
+    
+    @ExceptionHandler(InsufficientStockException.class)
+    public ResponseEntity<ApiResponse<Void>> handleInsufficientStock(InsufficientStockException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ApiResponse.error(ex.getMessage()));
+    }
+
+    @ExceptionHandler(org.springframework.dao.OptimisticLockingFailureException.class)
+    public ResponseEntity<ApiResponse<Void>> handleOptimisticLock(Exception ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ApiResponse.error("Stock was updated by another counter simultaneously. Please retry billing."));
+    }
+    
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Void>> handleGeneric(Exception ex) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(ApiResponse.error("Unexpected error: " + ex.getMessage()));
+    	return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+    			.body(ApiResponse.error("Unexpected error: " + ex.getMessage()));
     }
     
     @ExceptionHandler(BadCredentialsException.class)
