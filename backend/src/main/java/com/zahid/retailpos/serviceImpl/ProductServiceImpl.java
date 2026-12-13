@@ -90,4 +90,12 @@ public class ProductServiceImpl implements ProductService {
         existing.setActive(false); // Soft delete preserves historical invoice data
         productRepository.save(existing);
     }
+    
+    @Override
+    @Transactional
+    public Product updateProductImage(Long id, String imageUrl) {
+        Product existing = getProductById(id);
+        existing.setImageUrl(imageUrl);
+        return productRepository.save(existing);
+    }
 }

@@ -71,6 +71,7 @@ public class SecurityConfig {
 //                    .requestMatchers(HttpMethod.DELETE, "/api/products/**").hasRole("ADMIN")
 //                    .anyRequest().authenticated()
             		.requestMatchers("/api/auth/**").permitAll()
+            		.requestMatchers(HttpMethod.GET, "/api/public/**", "/uploads/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/public/**").permitAll()
                     .anyRequest().authenticated()
                 

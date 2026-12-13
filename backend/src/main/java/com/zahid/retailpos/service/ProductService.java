@@ -10,4 +10,6 @@ public interface ProductService {
     Product createProduct(Product product);
     Product updateProduct(Long id, Product updatedProduct);
     void deleteProduct(Long id);
+    
+    Product updateProductImage(Long id, String imageUrl);
 }
