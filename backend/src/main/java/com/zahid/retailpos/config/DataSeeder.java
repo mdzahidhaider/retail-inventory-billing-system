@@ -48,7 +48,9 @@ public class DataSeeder implements ApplicationRunner {
         Permission iCreate = seedPermission("INVOICE_CREATE", "POST", "/api/invoices/**", "Billing", "Create POS bills and deduct stock");
         Permission rbacManage = seedPermission("RBAC_MANAGE", "ALL", "/api/admin/rbac/**", "Administration", "Create roles, assign API permissions, and configure menus");
         Permission shopManage = seedPermission("SHOP_MANAGE", "ALL", "/api/admin/shops/**", "Platform", "Onboard and manage tenant shops");
-
+        Permission rView = seedPermission("REPORT_VIEW", "GET", "/api/reports/**", "Analytics", "View sales and low-stock dashboard reports");
+        
+        
         // 2. Seed Hierarchical Menus & Submenus with Icon names
         Menu dashboardMenu = seedMenu("Dashboard", "/dashboard", "dashboard", null, 1);
 
@@ -76,19 +78,34 @@ public class DataSeeder implements ApplicationRunner {
                 });
 
         
+//        Role shopAdminRole = roleRepository.findByShopIdAndName(defaultShop.getId(), "SHOP_ADMIN")
+//                .orElseGet(() -> {
+//                    Role r = new Role();
+//                    r.setShop(defaultShop);
+//                    r.setName("SHOP_ADMIN");
+//                    r.setDescription("Full shop administrator with inventory, billing, and RBAC control");
+//                    r.setPermissions(new HashSet<>(List.of(pView, pCreate, pUpdate, pDelete, iView, iCreate, rbacManage, rView)));
+//                    r.setMenus(new HashSet<>(List.of(
+//                            dashboardMenu, inventoryMenu, productListSub, lowStockSub,
+//                            billingMenu, newBillSub, billHistorySub, adminMenu, roleSub, menuSub
+//                    )));
+//                    return roleRepository.save(r);
+//                });
+        
         Role shopAdminRole = roleRepository.findByShopIdAndName(defaultShop.getId(), "SHOP_ADMIN")
                 .orElseGet(() -> {
                     Role r = new Role();
                     r.setShop(defaultShop);
                     r.setName("SHOP_ADMIN");
                     r.setDescription("Full shop administrator with inventory, billing, and RBAC control");
-                    r.setPermissions(new HashSet<>(List.of(pView, pCreate, pUpdate, pDelete, iView, iCreate, rbacManage)));
-                    r.setMenus(new HashSet<>(List.of(
-                            dashboardMenu, inventoryMenu, productListSub, lowStockSub,
-                            billingMenu, newBillSub, billHistorySub, adminMenu, roleSub, menuSub
-                    )));
-                    return roleRepository.save(r);
+                    return r;
                 });
+        shopAdminRole.setPermissions(new HashSet<>(List.of(pView, pCreate, pUpdate, pDelete, iView, iCreate, rbacManage, rView)));
+        shopAdminRole.setMenus(new HashSet<>(List.of(
+                dashboardMenu, inventoryMenu, productListSub, lowStockSub,
+                billingMenu, newBillSub, billHistorySub, adminMenu, roleSub, menuSub
+        )));
+        shopAdminRole = roleRepository.save(shopAdminRole);
 
         roleRepository.findByShopIdAndName(defaultShop.getId(), "CASHIER")
                 .orElseGet(() -> {
@@ -105,15 +122,28 @@ public class DataSeeder implements ApplicationRunner {
                 });
 
         // 5. Seed Platform SUPER_ADMIN Role (shop = null)
-        roleRepository.findByShopIsNullAndName("SUPER_ADMIN")
+//        roleRepository.findByShopIsNullAndName("SUPER_ADMIN")
+//                .orElseGet(() -> {
+//                    Role r = new Role();
+//                    r.setShop(null);
+//                    r.setName("SUPER_ADMIN");
+//                    r.setDescription("Platform owner capable of onboarding new shops");
+//                    r.setPermissions(new HashSet<>(Set.of(pView, pCreate, pUpdate, pDelete, iView, iCreate, rbacManage, shopManage, rView)));
+//                    return roleRepository.save(r);
+//                });
+    
+        Role superAdminRole = roleRepository.findByShopIsNullAndName("SUPER_ADMIN")
                 .orElseGet(() -> {
                     Role r = new Role();
                     r.setShop(null);
                     r.setName("SUPER_ADMIN");
                     r.setDescription("Platform owner capable of onboarding new shops");
-                    r.setPermissions(new HashSet<>(Set.of(pView, pCreate, pUpdate, pDelete, iView, iCreate, rbacManage, shopManage)));
-                    return roleRepository.save(r);
+                    return r;
                 });
+        superAdminRole.setPermissions(new HashSet<>(Set.of(
+                pView, pCreate, pUpdate, pDelete, iView, iCreate, rbacManage, shopManage, rView
+        )));
+        superAdminRole = roleRepository.save(superAdminRole);
 
         // 6. Seed Default Shop Admin User
         if (!userRepository.existsByUsername("zahid")) {
