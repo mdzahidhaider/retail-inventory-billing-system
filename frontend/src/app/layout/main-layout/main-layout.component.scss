@@ -1,0 +1,110 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: var(--bg-sidebar);
+  color: var(--text-sidebar);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.2s ease;
+  flex-shrink: 0;
+
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 1.15rem 1.25rem;
+    font-weight: 800;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    .icon { color: #38bdf8; }
+  }
+
+  .menu {
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .menu-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    color: var(--text-sidebar);
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: background 0.15s ease;
+
+    &:hover { background: rgba(255, 255, 255, 0.08); }
+    &.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .chevron { margin-left: auto; font-size: 1.1rem; }
+  }
+
+  .sub-menu {
+    padding-left: 1.2rem;
+    margin-top: 0.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
+
+.shell.collapsed .sidebar { width: 72px; }
+
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+
+  .left, .right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .shop-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .user-pill {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    font-size: 0.82rem;
+    padding-inline: 0.25rem;
+    small { color: var(--text-muted); }
+  }
+}
+
+.page-body {
+  padding: 1.5rem;
+  flex: 1;
+}

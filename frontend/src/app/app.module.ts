@@ -1,18 +1,50 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import {
+  HTTP_INTERCEPTORS,
+  provideHttpClient,
+  withInterceptorsFromDi
+} from '@angular/common/http';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
+// Core Interceptor
+import { AuthInterceptor } from './core/interceptors/auth.interceptor';
+
+// Shared Pipe & Directive
+import { TranslatePipe } from './shared/pipes/translate.pipe';
+import { HasPermissionDirective } from './shared/directives/has-permission.directive';
+
+// Pages & Layout
+import { PublicCatalogComponent } from './features/public/public-catalog/public-catalog.component';
+import { LoginComponent } from './features/auth/login/login.component';
+import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
+
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    TranslatePipe,
+    HasPermissionDirective,
+    PublicCatalogComponent,
+    LoginComponent,
+    MainLayoutComponent
   ],
   imports: [
     BrowserModule,
+    FormsModule,
+    ReactiveFormsModule,
     AppRoutingModule
   ],
-  providers: [],
+  providers: [
+    provideHttpClient(withInterceptorsFromDi()),
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: AuthInterceptor,
+      multi: true
+    }
+  ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {}

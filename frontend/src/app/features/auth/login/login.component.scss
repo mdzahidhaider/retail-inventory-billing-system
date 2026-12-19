@@ -1,0 +1,71 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.top-controls {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  .right { display: flex; gap: 0.5rem; }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+
+  .logo-row {
+    text-align: center;
+    .logo-icon { font-size: 2.5rem; color: var(--accent); margin-bottom: 0.25rem; }
+    h2 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+    p { font-size: 0.88rem; color: var(--text-secondary); }
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    input {
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      &:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+    }
+  }
+
+  .submit-btn {
+    justify-content: center;
+    padding: 0.75rem;
+    font-size: 0.98rem;
+    margin-top: 0.25rem;
+  }
+
+  .alert-error {
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    background: rgba(220, 38, 38, 0.12);
+    color: var(--danger);
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+}

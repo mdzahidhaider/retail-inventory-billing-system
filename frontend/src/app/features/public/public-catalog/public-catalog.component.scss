@@ -1,0 +1,115 @@
+.pub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 2rem;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 800;
+    font-size: 1.15rem;
+    .brand-icon { color: var(--accent); }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+}
+
+.catalog-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 2rem;
+  h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+  p { color: var(--text-secondary); margin-bottom: 1.25rem; }
+
+  .filters {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+}
+
+.input {
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  min-width: 220px;
+
+  &.search { min-width: 300px; }
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  .img-wrap {
+    height: 150px;
+    border-radius: 8px;
+    background: var(--bg-app);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+    .placeholder { font-size: 3rem; color: var(--text-muted); }
+  }
+
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    .category { color: var(--text-muted); font-weight: 600; }
+    .badge {
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      &.in { background: rgba(22, 163, 74, 0.15); color: var(--success); }
+      &.out { background: rgba(220, 38, 38, 0.15); color: var(--danger); }
+    }
+  }
+
+  h3 { font-size: 1rem; }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: auto;
+    strong { font-size: 1.15rem; color: var(--accent); }
+    small { color: var(--text-muted); }
+  }
+}
+
+.state-msg {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-muted);
+}

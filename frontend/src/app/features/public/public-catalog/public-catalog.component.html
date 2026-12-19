@@ -1,0 +1,77 @@
+<header class="pub-header">
+  <div class="brand">
+    <span class="material-icons-round brand-icon">storefront</span>
+    <span>{{ 'app.title' | t }}</span>
+  </div>
+
+  <div class="header-actions">
+    <button class="btn btn-outline" (click)="lang.toggleLanguage()">
+      <span class="material-icons-round">translate</span>
+      {{ lang.currentLang === 'en' ? 'हिन्दी' : 'English' }}
+    </button>
+
+    <button class="btn btn-outline" (click)="theme.toggleTheme()" aria-label="Toggle theme">
+      <span class="material-icons-round">
+        {{ theme.currentTheme === 'light' ? 'dark_mode' : 'light_mode' }}
+      </span>
+    </button>
+
+    <a routerLink="/login" class="btn btn-primary">
+      <span class="material-icons-round">login</span>
+      {{ 'nav.login' | t }}
+    </a>
+  </div>
+</header>
+
+<main class="catalog-container">
+  <section class="hero">
+    <h1>{{ 'public.heroTitle' | t }}</h1>
+    <p>{{ 'public.heroSub' | t }}</p>
+
+    <div class="filters">
+      <select [(ngModel)]="selectedShopCode" (change)="loadProducts()" class="input">
+        <option *ngFor="let shop of shops" [value]="shop.shopCode">
+          {{ shop.shopName }} ({{ shop.shopCode }})
+        </option>
+      </select>
+
+      <input
+        type="text"
+        class="input search"
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="loadProducts()"
+        [placeholder]="'public.searchPlaceholder' | t"
+      />
+
+      <button class="btn btn-primary" (click)="loadProducts()">
+        <span class="material-icons-round">search</span>
+      </button>
+    </div>
+  </section>
+
+  <div *ngIf="loading" class="state-msg">Loading catalog...</div>
+
+  <div *ngIf="!loading && products.length === 0" class="state-msg">
+    No products found.
+  </div>
+
+  <section class="product-grid" *ngIf="!loading && products.length > 0">
+    <article class="card product-card" *ngFor="let p of products">
+      <div class="img-wrap">
+        <img *ngIf="p.imageUrl" [src]="getImageUrl(p.imageUrl)" [alt]="p.name" />
+        <span *ngIf="!p.imageUrl" class="material-icons-round placeholder">inventory_2</span>
+      </div>
+      <div class="meta">
+        <span class="category">{{ p.category }}</span>
+        <span class="badge" [class.in]="p.inStock" [class.out]="!p.inStock">
+          {{ (p.inStock ? 'public.inStock' : 'public.outOfStock') | t }}
+        </span>
+      </div>
+      <h3>{{ p.name }}</h3>
+      <div class="price-row">
+        <strong>₹{{ p.unitPrice | number : '1.2-2' }}</strong>
+        <small>GST {{ p.gstRate }}%</small>
+      </div>
+    </article>
+  </section>
+</main>

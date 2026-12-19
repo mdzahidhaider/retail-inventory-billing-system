@@ -1,0 +1,98 @@
+<div class="shell" [class.collapsed]="!sidebarOpen">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="material-icons-round icon">point_of_sale</span>
+      <span class="title" *ngIf="sidebarOpen">{{ 'app.title' | t }}</span>
+    </div>
+
+    <nav class="menu">
+      <ng-container *ngFor="let item of menuTree">
+        <!-- Leaf Menu Item -->
+        <!-- <a
+          *ngIf="!item.children?.length && item.routePath"
+          class="menu-link"
+          [routerLink]="item.routePath"
+          routerLinkActive="active"
+        >
+          <span class="material-icons-round">{{ item.icon || 'circle' }}</span>
+          <span *ngIf="sidebarOpen">{{ item.title | t }}</span>
+        </a> -->
+        <a
+          *ngIf="!item.children?.length && item.routePath"
+          class="menu-link"
+          [href]="item.routePath || '#'"
+        >
+          <span class="material-icons-round">{{ item.icon || 'circle' }}</span>
+          <span *ngIf="sidebarOpen">{{ item.title | t }}</span>
+        </a>
+
+        <!-- Parent Menu Group -->
+        <div *ngIf="item.children?.length" class="menu-group">
+          <button class="menu-link group-btn" (click)="toggleGroup(item.id)">
+            <span class="material-icons-round">{{ item.icon || 'folder' }}</span>
+            <span class="label" *ngIf="sidebarOpen">{{ item.title | t }}</span>
+            <span class="material-icons-round chevron" *ngIf="sidebarOpen">
+              {{ expandedIds.has(item.id) ? 'expand_less' : 'expand_more' }}
+            </span>
+          </button>
+
+          <div class="sub-menu" *ngIf="sidebarOpen && expandedIds.has(item.id)">
+            <!-- <a
+              *ngFor="let child of item.children"
+              class="menu-link sub-link"
+              [routerLink]="child.routePath"
+              routerLinkActive="active"
+            >
+              <span class="material-icons-round">{{ child.icon || 'chevron_right' }}</span>
+              <span>{{ child.title | t }}</span>
+            </a> -->
+            <a
+              *ngFor="let child of item.children"
+              class="menu-link sub-link"
+              [href]="child.routePath || '#'"
+            >
+              <span class="material-icons-round">{{ child.icon || 'chevron_right' }}</span>
+              <span>{{ child.title | t }}</span>
+            </a>
+          </div>
+        </div>
+      </ng-container>
+    </nav>
+  </aside>
+
+  <div class="content-area">
+    <header class="topbar">
+      <div class="left">
+        <button class="btn btn-outline" (click)="sidebarOpen = !sidebarOpen">
+          <span class="material-icons-round">menu</span>
+        </button>
+        <div class="shop-badge" *ngIf="auth.session?.shopName">
+          <span class="material-icons-round">store</span>
+          <span>{{ auth.session?.shopName }} ({{ auth.session?.shopCode }})</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <button class="btn btn-outline" (click)="lang.toggleLanguage()">
+          {{ lang.currentLang === 'en' ? 'हिन्दी' : 'English' }}
+        </button>
+        <button class="btn btn-outline" (click)="theme.toggleTheme()">
+          <span class="material-icons-round">
+            {{ theme.currentTheme === 'light' ? 'dark_mode' : 'light_mode' }}
+          </span>
+        </button>
+        <div class="user-pill">
+          <strong>{{ auth.session?.fullName }}</strong>
+          <small>{{ auth.session?.roleName }}</small>
+        </div>
+        <button class="btn btn-outline" (click)="auth.logout()" title="Logout">
+          <span class="material-icons-round">logout</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page-body">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="login-page">
+  <div class="top-controls">
+    <a routerLink="/catalog" class="btn btn-outline">
+      <span class="material-icons-round">arrow_back</span>
+      {{ 'nav.storefront' | t }}
+    </a>
+    <div class="right">
+      <button class="btn btn-outline" (click)="lang.toggleLanguage()">
+        {{ lang.currentLang === 'en' ? 'हिन्दी' : 'English' }}
+      </button>
+      <button class="btn btn-outline" (click)="theme.toggleTheme()">
+        <span class="material-icons-round">
+          {{ theme.currentTheme === 'light' ? 'dark_mode' : 'light_mode' }}
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <form class="card login-card" (ngSubmit)="onSubmit()">
+    <div class="logo-row">
+      <span class="material-icons-round logo-icon">point_of_sale</span>
+      <h2>{{ 'login.title' | t }}</h2>
+      <p>{{ 'login.subtitle' | t }}</p>
+    </div>
+
+    <div class="alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <label>
+      <span>{{ 'login.username' | t }}</span>
+      <input type="text" [(ngModel)]="username" name="username" required autocomplete="username" />
+    </label>
+
+    <label>
+      <span>{{ 'login.password' | t }}</span>
+      <input type="password" [(ngModel)]="password" name="password" required autocomplete="current-password" />
+    </label>
+
+    <button type="submit" class="btn btn-primary submit-btn" [disabled]="loading">
+      {{ loading ? '...' : ('login.submit' | t) }}
+    </button>
+  </form>
+</div>
