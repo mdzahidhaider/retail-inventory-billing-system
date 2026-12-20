@@ -1,4 +1,4 @@
-﻿# Retail Inventory & Automated Billing System (POS)
+﻿﻿# Retail Inventory & Automated Billing System (POS)
 
 Full-stack retail inventory management and automated GST billing application built with **Java 17, Spring Boot, Spring Security (JWT), Angular, and MySQL**.
 
