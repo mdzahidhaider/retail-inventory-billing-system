@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../core/services/auth.service';
 import { LanguageService } from '../../core/services/language.service';
 import { ThemeService } from '../../core/services/theme.service';
+import { ApiService } from '../../core/services/api.service';
 import { MenuNode } from '../../core/models/api.models';
 
 @Component({
@@ -10,18 +11,27 @@ import { MenuNode } from '../../core/models/api.models';
   templateUrl: './main-layout.component.html',
   styleUrls: ['./main-layout.component.scss']
 })
-export class MainLayoutComponent {
+export class MainLayoutComponent implements OnInit {
   sidebarOpen = true;
   expandedIds = new Set<number>();
+  menuTree: MenuNode[] = [];
 
   constructor(
     public auth: AuthService,
     public lang: LanguageService,
-    public theme: ThemeService
+    public theme: ThemeService,
+    private api: ApiService
   ) {}
 
-  get menuTree(): MenuNode[] {
-    return this.auth.session?.menuTree ?? [];
+  ngOnInit(): void {
+    this.api.call<MenuNode[]>('RBAC_MY_MENUS').subscribe({
+      next: (res) => {
+        this.menuTree = res?.data ?? [];
+      },
+      error: () => {
+        this.menuTree = this.auth.session?.menuTree ?? [];
+      }
+    });
   }
 
   toggleGroup(id: number): void {

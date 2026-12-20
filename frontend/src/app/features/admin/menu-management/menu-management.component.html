@@ -1,0 +1,101 @@
+<div class="page-header">
+  <div>
+    <h1>Menus & Submenus</h1>
+    <p class="subtitle">Manage sidebar navigation items and nesting order</p>
+  </div>
+  <button class="btn btn-primary" (click)="openCreateModal()">+ Add Menu</button>
+</div>
+
+<div *ngIf="error" class="alert-error">{{ error }}</div>
+
+<div class="card">
+  <div *ngIf="loading" class="state-msg">Loading menus...</div>
+
+  <table *ngIf="!loading && menuTree.length; else emptyState" class="data-table">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Route Path</th>
+        <th>Icon</th>
+        <th>Order</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let m of menuTree">
+        <tr class="parent-row">
+          <td>
+            <span class="material-icons-round icon-inline">{{ m.icon || 'folder' }}</span>
+            <strong>{{ m.title }}</strong>
+          </td>
+          <td class="mono">{{ m.routePath || '— (Group)' }}</td>
+          <td class="mono">{{ m.icon || '—' }}</td>
+          <td>{{ m.displayOrder }}</td>
+          <td class="actions">
+            <button class="btn-link" (click)="openCreateModal(m.id)">+ Submenu</button>
+            <button class="btn-link" (click)="openEditModal(m, null)">Edit</button>
+            <button class="btn-link danger" (click)="deleteMenu(m)">Delete</button>
+          </td>
+        </tr>
+
+        <tr *ngFor="let sub of m.submenus" class="child-row">
+          <td class="indent">
+            <span class="material-icons-round icon-inline">{{ sub.icon || 'chevron_right' }}</span>
+            {{ sub.title }}
+          </td>
+          <td class="mono">{{ sub.routePath || '—' }}</td>
+          <td class="mono">{{ sub.icon || '—' }}</td>
+          <td>{{ sub.displayOrder }}</td>
+          <td class="actions">
+            <button class="btn-link" (click)="openEditModal(sub, m.id)">Edit</button>
+            <button class="btn-link danger" (click)="deleteMenu(sub)">Delete</button>
+          </td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+
+  <ng-template #emptyState>
+    <p *ngIf="!loading" class="state-msg">No menus yet. Click "+ Add Menu" to create your first sidebar item.</p>
+  </ng-template>
+</div>
+
+<!-- Create / Edit Modal -->
+<div class="modal-backdrop" *ngIf="showModal" (click)="showModal = false">
+  <div class="modal card" (click)="$event.stopPropagation()">
+    <h2>{{ editingId ? 'Edit Menu' : 'Add Menu / Submenu' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="saveMenu()" class="modal-form">
+      <label>Title *
+        <input type="text" formControlName="title" placeholder="e.g. Inventory" />
+      </label>
+
+      <label>Parent Menu (leave empty for top-level Menu)
+        <select formControlName="parentId">
+          <option [ngValue]="null">— Top-Level Menu —</option>
+          <option *ngFor="let p of parentOptions" [ngValue]="p.id">{{ p.title }}</option>
+        </select>
+      </label>
+
+      <label>Route Path
+        <input type="text" formControlName="routePath" placeholder="e.g. /inventory/products" />
+      </label>
+
+      <div class="form-row">
+        <label>Material Icon
+          <input type="text" formControlName="icon" placeholder="e.g. inventory_2" />
+        </label>
+        <label>Display Order
+          <input type="number" formControlName="displayOrder" />
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" (click)="showModal = false">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="saving">
+          {{ saving ? 'Saving...' : 'Save' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

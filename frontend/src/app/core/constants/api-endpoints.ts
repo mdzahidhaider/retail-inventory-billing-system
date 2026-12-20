@@ -45,6 +45,30 @@ export const API_ENDPOINTS = {
   SHOPS_LIST: { method: 'GET', path: '/admin/shops' },
   SHOP_ONBOARD: { method: 'POST', path: '/admin/shops' },
 
+  // Permissions
+RBAC_PERMISSIONS:        { method: 'GET',    path: '/admin/rbac/permissions' },
+RBAC_PERMISSION_CREATE:  { method: 'POST',   path: '/admin/rbac/permissions' },
+RBAC_PERMISSION_UPDATE:  { method: 'PUT',    path: '/admin/rbac/permissions/:id' },
+RBAC_PERMISSION_DELETE:  { method: 'DELETE', path: '/admin/rbac/permissions/:id' },
+
+// Menus & Submenus
+
+RBAC_MENUS:              { method: 'GET',    path: '/admin/rbac/menus' },
+RBAC_MY_MENUS:           { method: 'GET',    path: '/admin/rbac/my-menus' },
+RBAC_MENU_CREATE:        { method: 'POST',   path: '/admin/rbac/menus' },
+RBAC_MENU_UPDATE:        { method: 'PUT',    path: '/admin/rbac/menus/:id' },
+RBAC_MENU_DELETE:        { method: 'DELETE', path: '/admin/rbac/menus/:id' },
+
+// Roles
+RBAC_ROLES:              { method: 'GET',    path: '/admin/rbac/roles' },
+RBAC_ROLE_CREATE:        { method: 'POST',   path: '/admin/rbac/roles' },
+RBAC_ROLE_UPDATE:        { method: 'PUT',    path: '/admin/rbac/roles/:roleId' },
+
+// Users (adjust path if your UserController uses a different base path)
+USERS_LIST:              { method: 'GET',    path: '/admin/users' },
+USER_CREATE:             { method: 'POST',   path: '/admin/users' },
+USER_UPDATE:             { method: 'PUT',    path: '/admin/users/:id' },
+
   
 } as const satisfies Record<string, EndpointConfig>;
 

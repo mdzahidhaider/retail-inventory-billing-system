@@ -9,7 +9,7 @@
       <ng-container *ngFor="let item of menuTree">
         <!-- Leaf Menu Item -->
         <!-- <a
-          *ngIf="!item.children?.length && item.routePath"
+          *ngIf="!item.submenus?.length && item.routePath"
           class="menu-link"
           [routerLink]="item.routePath"
           routerLinkActive="active"
@@ -18,16 +18,16 @@
           <span *ngIf="sidebarOpen">{{ item.title | t }}</span>
         </a> -->
         <a
-          *ngIf="!item.children?.length && item.routePath"
+          *ngIf="!item.submenus?.length && item.routePath"
           class="menu-link"
-          [href]="item.routePath || '#'"
+          [routerLink]="item.routePath || '#'"
         >
           <span class="material-icons-round">{{ item.icon || 'circle' }}</span>
           <span *ngIf="sidebarOpen">{{ item.title | t }}</span>
         </a>
 
         <!-- Parent Menu Group -->
-        <div *ngIf="item.children?.length" class="menu-group">
+        <div *ngIf="item.submenus?.length" class="menu-group">
           <button class="menu-link group-btn" (click)="toggleGroup(item.id)">
             <span class="material-icons-round">{{ item.icon || 'folder' }}</span>
             <span class="label" *ngIf="sidebarOpen">{{ item.title | t }}</span>
@@ -38,7 +38,7 @@
 
           <div class="sub-menu" *ngIf="sidebarOpen && expandedIds.has(item.id)">
             <!-- <a
-              *ngFor="let child of item.children"
+              *ngFor="let child of item.submenus"
               class="menu-link sub-link"
               [routerLink]="child.routePath"
               routerLinkActive="active"
@@ -47,9 +47,9 @@
               <span>{{ child.title | t }}</span>
             </a> -->
             <a
-              *ngFor="let child of item.children"
+              *ngFor="let child of item.submenus"
               class="menu-link sub-link"
-              [href]="child.routePath || '#'"
+              [routerLink]="child.routePath || '#'"
             >
               <span class="material-icons-round">{{ child.icon || 'chevron_right' }}</span>
               <span>{{ child.title | t }}</span>

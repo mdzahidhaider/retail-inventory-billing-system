@@ -23,6 +23,10 @@ import { LoginComponent } from './features/auth/login/login.component';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { DashboardComponent } from './features/dashboard/dashboard/dashboard.component';
 import { ProductListComponent } from './features/inventory/product-list/product-list.component';
+import { MenuManagementComponent } from './features/admin/menu-management/menu-management.component';
+import { PermissionManagementComponent } from './features/admin/permission-management/permission-management.component';
+import { RoleManagementComponent } from './features/admin/role-management/role-management.component';
+import { UserManagementComponent } from './features/admin/user-management/user-management.component';
 
 @NgModule({
   declarations: [
@@ -33,7 +37,12 @@ import { ProductListComponent } from './features/inventory/product-list/product-
     LoginComponent,
     MainLayoutComponent,
     DashboardComponent,
-    ProductListComponent
+    ProductListComponent,
+    MenuManagementComponent,
+    PermissionManagementComponent,
+    RoleManagementComponent,
+    UserManagementComponent,
+    
   ],
   imports: [
     BrowserModule,

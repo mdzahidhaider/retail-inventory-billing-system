@@ -5,13 +5,21 @@ export interface ApiResponse<T> {
   timestamp: string;
 }
 
+// export interface MenuNode {
+//   id: number;
+//   title: string;
+//   routePath: string | null;
+//   icon: string | null;
+//   displayOrder: number;
+//   children: MenuNode[];
+// }
 export interface MenuNode {
   id: number;
   title: string;
   routePath: string | null;
   icon: string | null;
   displayOrder: number;
-  children: MenuNode[];
+  submenus: MenuNode[];
 }
 
 export interface AuthSession {

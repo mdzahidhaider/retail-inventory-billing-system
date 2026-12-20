@@ -1,0 +1,83 @@
+<div class="page-header">
+  <div>
+    <h1>Roles & Access Control</h1>
+    <p class="subtitle">Assign API permissions and sidebar menus to each shop role</p>
+  </div>
+  <button class="btn btn-primary" (click)="openCreateModal()">+ Add Role</button>
+</div>
+
+<div *ngIf="error" class="alert-error">{{ error }}</div>
+
+<div class="card">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Role Name</th>
+        <th>Description</th>
+        <th>Permissions</th>
+        <th>Menus Assigned</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of roles">
+        <td><strong>{{ r.name }}</strong></td>
+        <td>{{ r.description || '—' }}</td>
+        <td>{{ r.permissionIds.length }}</td>
+        <td>{{ r.menuIds.length }}</td>
+        <td>
+          <button class="btn btn-outline" (click)="openEditModal(r)">Manage Access</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Role Access Modal -->
+<div class="modal-backdrop" *ngIf="showModal" (click)="showModal = false">
+  <div class="modal card" (click)="$event.stopPropagation()">
+    <h2>{{ editingId ? 'Edit Role Access' : 'Create Role' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="saveRole()">
+      <div class="form-row">
+        <label>Role Name *
+          <input type="text" formControlName="name" placeholder="e.g. CASHIER" />
+        </label>
+        <label>Description
+          <input type="text" formControlName="description" placeholder="Optional description" />
+        </label>
+      </div>
+
+      <h3>Sidebar Menus & Submenus</h3>
+      <div class="checkbox-tree">
+        <div *ngFor="let m of menuTree" class="tree-group">
+          <label class="checkbox-item parent">
+            <input type="checkbox" [checked]="selectedMenuIds.has(m.id)" (change)="toggleMenu(m.id)" />
+            <span>{{ m.title }}</span>
+          </label>
+          <div class="tree-children" *ngIf="m.submenus?.length">
+            <label *ngFor="let sub of m.submenus" class="checkbox-item">
+              <input type="checkbox" [checked]="selectedMenuIds.has(sub.id)" (change)="toggleMenu(sub.id)" />
+              <span>{{ sub.title }} <small>({{ sub.routePath }})</small></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <h3>API Permissions</h3>
+      <div class="permission-grid">
+        <label *ngFor="let p of permissions" class="checkbox-item">
+          <input type="checkbox" [checked]="selectedPermissionIds.has(p.id)" (change)="togglePermission(p.id)" />
+          <span><strong>{{ p.code }}</strong> <small>({{ p.moduleName }})</small></span>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" (click)="showModal = false">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="saving">
+          {{ saving ? 'Saving...' : 'Save Role Access' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

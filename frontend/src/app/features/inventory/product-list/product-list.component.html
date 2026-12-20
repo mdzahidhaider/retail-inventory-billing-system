@@ -1,1 +1,131 @@
-<p>product-list works!</p>
+<div class="page-header">
+  <div>
+    <h1>Inventory Catalog</h1>
+    <p class="subtitle">{{ totalElements }} active products</p>
+  </div>
+  <button class="btn-primary" (click)="openCreateModal()">+ Add Product</button>
+</div>
+
+<div class="card toolbar">
+  <input
+    type="text"
+    placeholder="Search by name or SKU..."
+    [(ngModel)]="keyword"
+    (keyup.enter)="loadProducts(true)"
+  />
+  <input
+    type="text"
+    placeholder="Filter category..."
+    [(ngModel)]="category"
+    (keyup.enter)="loadProducts(true)"
+  />
+  <label class="checkbox-label">
+    <input type="checkbox" [(ngModel)]="lowStockOnly" (change)="loadProducts(true)" />
+    Low stock only
+  </label>
+  <button class="btn-secondary" (click)="loadProducts(true)">Apply</button>
+</div>
+
+<div *ngIf="error" class="alert-error">{{ error }}</div>
+
+<div class="card table-wrap">
+  <div *ngIf="loading" class="state-msg">Loading products...</div>
+
+  <table *ngIf="!loading && products.length; else emptyState">
+    <thead>
+      <tr>
+        <th>SKU</th>
+        <th>Product</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>GST</th>
+        <th>Stock</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td class="mono">{{ p.sku }}</td>
+        <td><strong>{{ p.name }}</strong></td>
+        <td>{{ p.category }}</td>
+        <td>₹{{ p.sellingPrice | number : '1.2-2' }}</td>
+        <td>{{ p.gstPercent }}%</td>
+        <td>{{ p.stockQuantity }}</td>
+        <td>
+          <span class="badge" [ngClass]="p.stockQuantity === 0 ? 'out' : isLowStock(p) ? 'low' : 'ok'">
+            {{ p.stockQuantity === 0 ? 'Out of Stock' : isLowStock(p) ? 'Low Stock' : 'In Stock' }}
+          </span>
+        </td>
+        <td class="actions">
+          <button class="btn-link" (click)="openEditModal(p)">Edit</button>
+          <button class="btn-link danger" (click)="deleteProduct(p)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #emptyState>
+    <p *ngIf="!loading" class="state-msg">No products match your filters.</p>
+  </ng-template>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button class="btn-secondary" [disabled]="page === 0" (click)="prevPage()">Previous</button>
+    <span>Page {{ page + 1 }} of {{ totalPages }}</span>
+    <button class="btn-secondary" [disabled]="page + 1 >= totalPages" (click)="nextPage()">Next</button>
+  </div>
+</div>
+
+<!-- Add / Edit Modal -->
+<div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal card" (click)="$event.stopPropagation()">
+    <h2>{{ editingId ? 'Edit Product' : 'Add Product' }}</h2>
+
+    <form [formGroup]="form" (ngSubmit)="saveProduct()" class="modal-form">
+      <div class="form-row">
+        <label>
+          SKU *
+          <input type="text" formControlName="sku" placeholder="e.g. GROC-102" />
+        </label>
+        <label>
+          Category *
+          <input type="text" formControlName="category" placeholder="e.g. Groceries" />
+        </label>
+      </div>
+
+      <label>
+        Product Name *
+        <input type="text" formControlName="name" placeholder="e.g. Sunflower Oil 1L" />
+      </label>
+
+      <div class="form-row">
+        <label>
+          Selling Price (₹) *
+          <input type="number" step="0.01" formControlName="sellingPrice" />
+        </label>
+        <label>
+          GST (%) *
+          <input type="number" step="0.01" formControlName="gstPercent" />
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label>
+          Stock Quantity *
+          <input type="number" formControlName="stockQuantity" />
+        </label>
+        <label>
+          Low Stock Alert Threshold *
+          <input type="number" formControlName="lowStockThreshold" />
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" (click)="closeModal()">Cancel</button>
+        <button type="submit" class="btn-primary" [disabled]="saving">
+          {{ saving ? 'Saving...' : (editingId ? 'Update' : 'Create') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
