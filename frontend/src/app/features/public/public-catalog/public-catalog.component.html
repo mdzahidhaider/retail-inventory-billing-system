@@ -69,8 +69,8 @@
       </div>
       <h3>{{ p.name }}</h3>
       <div class="price-row">
-        <strong>₹{{ p.unitPrice | number : '1.2-2' }}</strong>
-        <small>GST {{ p.gstRate }}%</small>
+        <strong>₹{{ p.sellingPrice | number : '1.2-2' }}</strong>
+        <small>GST {{ p.gstPercent }}%</small>
       </div>
     </article>
   </section>

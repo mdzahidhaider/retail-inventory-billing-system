@@ -22,6 +22,7 @@ import { PublicCatalogComponent } from './features/public/public-catalog/public-
 import { LoginComponent } from './features/auth/login/login.component';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 import { DashboardComponent } from './features/dashboard/dashboard/dashboard.component';
+import { ProductListComponent } from './features/inventory/product-list/product-list.component';
 
 @NgModule({
   declarations: [
@@ -31,7 +32,8 @@ import { DashboardComponent } from './features/dashboard/dashboard/dashboard.com
     PublicCatalogComponent,
     LoginComponent,
     MainLayoutComponent,
-    DashboardComponent
+    DashboardComponent,
+    ProductListComponent
   ],
   imports: [
     BrowserModule,

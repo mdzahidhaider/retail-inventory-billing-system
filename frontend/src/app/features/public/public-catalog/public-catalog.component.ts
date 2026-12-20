@@ -10,15 +10,33 @@ interface PublicShop {
   address?: string;
 }
 
+// interface PublicProduct {
+//   id: number;
+//   sku: string;
+//   name: string;
+//   category: string;
+//   unitPrice: number;
+//   gstRate: number;
+//   inStock: boolean;
+//   imageUrl?: string;
+// }
 interface PublicProduct {
   id: number;
   sku: string;
   name: string;
   category: string;
-  unitPrice: number;
-  gstRate: number;
+  sellingPrice: number; 
+  gstPercent: number;   
   inStock: boolean;
-  imageUrl?: string;
+  imageUrl?: string | null;
+}
+
+interface PageResponse<T> {
+  content: T[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
 }
 
 @Component({
@@ -49,6 +67,7 @@ export class PublicCatalogComponent implements OnInit {
     this.api.call<PublicShop[]>('PUBLIC_SHOPS').subscribe({
       next: (res) => {
         this.shops = res.data ?? [];
+        // this.products = res?.data?.content ?? [];
         if (this.shops.length > 0) {
           this.selectedShopCode = this.shops[0].shopCode;
           this.loadProducts();
@@ -57,19 +76,42 @@ export class PublicCatalogComponent implements OnInit {
     });
   }
 
+  // loadProducts(): void {
+  //   if (!this.selectedShopCode) return;
+  //   this.loading = true;
+  //   this.api
+  //     .call<PublicProduct[]>('PUBLIC_PRODUCTS', {
+  //       queryParams: {
+  //         shopCode: this.selectedShopCode,
+  //         search: this.searchTerm.trim() || undefined
+  //       }
+  //     })
+  //     .subscribe({
+  //       next: (res) => {
+  //         // this.products = res.data ?? [];
+  //         this.products = res?.data?.content ?? [];
+  //         this.loading = false;
+  //       },
+  //       error: () => {
+  //         this.products = [];
+  //         this.loading = false;
+  //       }
+  //     });
+  // }
+
   loadProducts(): void {
     if (!this.selectedShopCode) return;
     this.loading = true;
     this.api
-      .call<PublicProduct[]>('PUBLIC_PRODUCTS', {
+      .call<PageResponse<PublicProduct>>('PUBLIC_PRODUCTS', {
         queryParams: {
           shopCode: this.selectedShopCode,
-          search: this.searchTerm.trim() || undefined
+          keyword: this.searchTerm.trim() || undefined 
         }
       })
       .subscribe({
         next: (res) => {
-          this.products = res.data ?? [];
+          this.products = res?.data?.content ?? [];
           this.loading = false;
         },
         error: () => {

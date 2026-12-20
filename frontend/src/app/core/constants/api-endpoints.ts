@@ -43,7 +43,9 @@ export const API_ENDPOINTS = {
 
   // Platform Super Admin
   SHOPS_LIST: { method: 'GET', path: '/admin/shops' },
-  SHOP_ONBOARD: { method: 'POST', path: '/admin/shops' }
+  SHOP_ONBOARD: { method: 'POST', path: '/admin/shops' },
+
+  
 } as const satisfies Record<string, EndpointConfig>;
 
 export type ApiEndpointKey = keyof typeof API_ENDPOINTS;
