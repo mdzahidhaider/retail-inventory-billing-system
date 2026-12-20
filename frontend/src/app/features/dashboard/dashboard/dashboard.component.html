@@ -1,0 +1,54 @@
+<div class="dash-header">
+  <h1>{{ 'nav.dashboard' | t }}</h1>
+</div>
+
+<div *ngIf="loading" class="state-msg">Loading analytics...</div>
+<div *ngIf="error" class="alert-error">{{ error }}</div>
+
+<ng-container *ngIf="!loading && summary">
+  <section class="kpi-grid">
+    <div class="card kpi-card">
+      <span class="label">{{ 'dash.todayRevenue' | t }}</span>
+      <strong class="value">₹{{ summary.todayRevenue | number : '1.2-2' }}</strong>
+    </div>
+    <div class="card kpi-card">
+      <span class="label">{{ 'dash.todayInvoices' | t }}</span>
+      <strong class="value">{{ summary.todayInvoices }}</strong>
+    </div>
+    <div class="card kpi-card">
+      <span class="label">{{ 'dash.totalRevenue' | t }}</span>
+      <strong class="value">₹{{ summary.totalRevenue | number : '1.2-2' }}</strong>
+    </div>
+    <div class="card kpi-card">
+      <span class="label">{{ 'dash.totalProducts' | t }}</span>
+      <strong class="value">{{ summary.totalProducts }}</strong>
+    </div>
+    <div class="card kpi-card warn">
+      <span class="label">{{ 'dash.lowStock' | t }}</span>
+      <strong class="value">{{ summary.lowStockCount }}</strong>
+    </div>
+  </section>
+
+  <section class="card table-card">
+    <h3>{{ 'dash.topSelling' | t }}</h3>
+    <table *ngIf="summary.topSellingProducts?.length; else emptyTop">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Units Sold</th>
+          <th>Revenue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of summary.topSellingProducts">
+          <td>{{ item.productName }}</td>
+          <td>{{ item.quantitySold }}</td>
+          <td>₹{{ item.revenue | number : '1.2-2' }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #emptyTop>
+      <p class="empty-msg">No sales recorded yet.</p>
+    </ng-template>
+  </section>
+</ng-container>

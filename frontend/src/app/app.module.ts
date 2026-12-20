@@ -21,6 +21,7 @@ import { HasPermissionDirective } from './shared/directives/has-permission.direc
 import { PublicCatalogComponent } from './features/public/public-catalog/public-catalog.component';
 import { LoginComponent } from './features/auth/login/login.component';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
+import { DashboardComponent } from './features/dashboard/dashboard/dashboard.component';
 
 @NgModule({
   declarations: [
@@ -29,7 +30,8 @@ import { MainLayoutComponent } from './layout/main-layout/main-layout.component'
     HasPermissionDirective,
     PublicCatalogComponent,
     LoginComponent,
-    MainLayoutComponent
+    MainLayoutComponent,
+    DashboardComponent
   ],
   imports: [
     BrowserModule,
