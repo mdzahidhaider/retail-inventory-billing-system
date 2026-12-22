@@ -11,6 +11,7 @@ import { MenuManagementComponent } from './features/admin/menu-management/menu-m
 import { PermissionManagementComponent } from './features/admin/permission-management/permission-management.component';
 import { RoleManagementComponent } from './features/admin/role-management/role-management.component';
 import { UserManagementComponent } from './features/admin/user-management/user-management.component';
+import { ProfileComponent } from './features/profile/profile.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'catalog', pathMatch: 'full' },
@@ -27,6 +28,7 @@ const routes: Routes = [
       { path: 'admin/menus',       component: MenuManagementComponent },
       { path: 'admin/roles',       component: RoleManagementComponent },
       { path: 'admin/users',       component: UserManagementComponent },
+      { path: 'profile', component: ProfileComponent }
     ]
   },
   { path: '**', redirectTo: 'catalog' }

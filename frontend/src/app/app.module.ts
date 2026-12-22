@@ -27,6 +27,9 @@ import { MenuManagementComponent } from './features/admin/menu-management/menu-m
 import { PermissionManagementComponent } from './features/admin/permission-management/permission-management.component';
 import { RoleManagementComponent } from './features/admin/role-management/role-management.component';
 import { UserManagementComponent } from './features/admin/user-management/user-management.component';
+import { LoaderComponent } from './shared/components/loader/loader.component';
+import { LoaderInterceptor } from './core/interceptors/loader.interceptor';
+import { ProfileComponent } from './features/profile/profile.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +45,8 @@ import { UserManagementComponent } from './features/admin/user-management/user-m
     PermissionManagementComponent,
     RoleManagementComponent,
     UserManagementComponent,
+    LoaderComponent,
+    ProfileComponent,
     
   ],
   imports: [
@@ -56,7 +61,13 @@ import { UserManagementComponent } from './features/admin/user-management/user-m
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,
       multi: true
-    }
+    },
+    {
+    provide: HTTP_INTERCEPTORS,
+    useClass: LoaderInterceptor,
+    multi: true
+  }
+    
   ],
   bootstrap: [AppComponent]
 })

@@ -3,8 +3,8 @@ import { ApiService } from '../../../core/services/api.service';
 
 interface TopProduct {
   productName: string;
-  quantitySold: number;
-  revenue: number;
+  totalQuantitySold: number;
+  totalSalesAmount: number;
 }
 
 interface DashboardSummary {

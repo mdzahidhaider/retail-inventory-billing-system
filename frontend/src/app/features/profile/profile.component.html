@@ -1,0 +1,63 @@
+<div class="page-header">
+  <div>
+    <h1>My Profile</h1>
+    <p class="subtitle">Manage your personal details and password</p>
+  </div>
+</div>
+
+<div *ngIf="successMsg" class="alert-success">{{ successMsg }}</div>
+<div *ngIf="errorMsg" class="alert-error">{{ errorMsg }}</div>
+
+<div class="profile-grid">
+  <!-- Account Details Card -->
+  <section class="card">
+    <h2>Account Details</h2>
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="profile-form">
+      <label>Full Name *
+        <input type="text" formControlName="fullName" placeholder="Your full name" />
+      </label>
+
+      <label>Email *
+        <input type="email" formControlName="email" placeholder="you@example.com" />
+      </label>
+
+      <label>Phone
+        <input type="text" formControlName="phone" placeholder="Optional phone number" />
+      </label>
+
+      <label>Assigned Role (Read-only)
+        <input type="text" formControlName="roleName" class="readonly-input" />
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="savingProfile">
+          {{ savingProfile ? 'Saving...' : 'Save Changes' }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Change Password Card -->
+  <section class="card">
+    <h2>Change Password</h2>
+    <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" class="profile-form">
+      <label>Current Password *
+        <input type="password" formControlName="currentPassword" placeholder="Enter current password" />
+      </label>
+
+      <label>New Password *
+        <input type="password" formControlName="newPassword" placeholder="Minimum 6 characters" />
+      </label>
+
+      <label>Confirm New Password *
+        <input type="password" formControlName="confirmPassword" placeholder="Re-enter new password" />
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-outline" [disabled]="savingPassword">
+          {{ savingPassword ? 'Updating...' : 'Update Password' }}
+        </button>
+      </div>
+    </form>
+  </section>
+</div>

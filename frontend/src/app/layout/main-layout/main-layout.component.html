@@ -81,13 +81,42 @@
             {{ theme.currentTheme === 'light' ? 'dark_mode' : 'light_mode' }}
           </span>
         </button>
-        <div class="user-pill">
+        <!-- <div class="user-pill">
           <strong>{{ auth.session?.fullName }}</strong>
           <small>{{ auth.session?.roleName }}</small>
         </div>
         <button class="btn btn-outline" (click)="auth.logout()" title="Logout">
           <span class="material-icons-round">logout</span>
-        </button>
+        </button> -->
+        <div class="user-menu-wrapper" (click)="$event.stopPropagation()">
+          <button
+            type="button"
+            class="user-pill-btn"
+            (click)="toggleUserMenu($event)"
+            [attr.aria-expanded]="userMenuOpen"
+          >
+            <span class="material-icons-round avatar-icon">account_circle</span>
+            <span class="user-info">
+              <strong>{{ auth.session?.fullName }}</strong>
+              <small *ngIf="auth.session?.roleName">{{ auth.session?.roleName }}</small>
+            </span>
+            <span class="material-icons-round chevron">
+              {{ userMenuOpen ? 'expand_less' : 'expand_more' }}
+            </span>
+          </button>
+
+          <div class="user-dropdown" *ngIf="userMenuOpen">
+            <button type="button" class="dropdown-item" (click)="goToProfile()">
+              <span class="material-icons-round">person</span>
+              <span>Profile</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item danger" (click)="logout()">
+              <span class="material-icons-round">logout</span>
+              <span>Log out</span>
+            </button>
+          </div>
+        </div>
       </div>
     </header>
 

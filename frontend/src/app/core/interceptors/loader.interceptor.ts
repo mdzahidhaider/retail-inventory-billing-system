@@ -1,0 +1,27 @@
+import { Injectable } from '@angular/core';
+import {
+  HttpEvent,
+  HttpHandler,
+  HttpInterceptor,
+  HttpRequest
+} from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { finalize } from 'rxjs/operators';
+import { LoaderService } from '../services/loader.service';
+
+@Injectable()
+export class LoaderInterceptor implements HttpInterceptor {
+  constructor(private loader: LoaderService) {}
+
+  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+    if (req.headers.has('X-Skip-Loader')) {
+      const cleaned = req.clone({ headers: req.headers.delete('X-Skip-Loader') });
+      return next.handle(cleaned);
+    }
+
+    this.loader.show();
+    return next.handle(req).pipe(
+      finalize(() => this.loader.hide())
+    );
+  }
+}

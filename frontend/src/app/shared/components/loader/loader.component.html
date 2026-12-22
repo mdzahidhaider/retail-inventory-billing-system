@@ -1,0 +1,10 @@
+<div class="loader-backdrop" *ngIf="loader.loading$ | async" aria-live="polite" aria-busy="true">
+  <div class="loader-card">
+    <div class="spinner-wrap">
+      <div class="ring-outer"></div>
+      <div class="ring-inner"></div>
+      <span class="material-icons-round center-icon">point_of_sale</span>
+    </div>
+    <p class="loader-text">Loading<span class="dots"></span></p>
+  </div>
+</div>

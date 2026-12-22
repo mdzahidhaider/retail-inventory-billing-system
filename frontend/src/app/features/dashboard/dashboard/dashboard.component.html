@@ -42,8 +42,8 @@
       <tbody>
         <tr *ngFor="let item of summary.topSellingProducts">
           <td>{{ item.productName }}</td>
-          <td>{{ item.quantitySold }}</td>
-          <td>₹{{ item.revenue | number : '1.2-2' }}</td>
+          <td>{{ item.totalQuantitySold }}</td>
+          <td>₹{{ item.totalSalesAmount | number : '1.2-2' }}</td>
         </tr>
       </tbody>
     </table>

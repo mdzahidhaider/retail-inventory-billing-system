@@ -64,10 +64,14 @@ RBAC_ROLES:              { method: 'GET',    path: '/admin/rbac/roles' },
 RBAC_ROLE_CREATE:        { method: 'POST',   path: '/admin/rbac/roles' },
 RBAC_ROLE_UPDATE:        { method: 'PUT',    path: '/admin/rbac/roles/:roleId' },
 
-// Users (adjust path if your UserController uses a different base path)
+
 USERS_LIST:              { method: 'GET',    path: '/admin/users' },
 USER_CREATE:             { method: 'POST',   path: '/admin/users' },
 USER_UPDATE:             { method: 'PUT',    path: '/admin/users/:id' },
+
+PROFILE_GET:             { method: 'GET',  path: '/profile' },
+PROFILE_UPDATE:          { method: 'PUT',  path: '/profile' },
+PROFILE_CHANGE_PASSWORD: { method: 'PUT',  path: '/profile/password' },
 
   
 } as const satisfies Record<string, EndpointConfig>;
